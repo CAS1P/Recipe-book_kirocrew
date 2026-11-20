@@ -38,7 +38,7 @@ const search = ref("");
 const descending = ref(false);
 const onlyFavourites = ref(false);
 const activeCategory = ref("");
-const view = ref("grid"); // "grid" | "list"
+const view = ref("list"); // "grid" | "list"
 
 const collator = new Intl.Collator("sv", { sensitivity: "base" });
 
