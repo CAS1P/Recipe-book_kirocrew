@@ -77,4 +77,5 @@ export function removeRecipesOf(cookbookId) {
   for (let i = recipes.length - 1; i >= 0; i--) {
     if (recipes[i].cookbookId === cookbookId) recipes.splice(i, 1)
   }
+  updateCount(cookbookId)
 }

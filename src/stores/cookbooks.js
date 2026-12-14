@@ -1,5 +1,6 @@
 import { reactive, ref, watch } from 'vue'
 import { DEFAULT_COLOR } from '../utils/color'
+import { removeRecipesOf } from './recipes'
 
 const BOOKS_KEY = 'cookbooks'
 const FOLDERS_KEY = 'folders'
@@ -19,7 +20,8 @@ function normalizeBook(b) {
     id: b.id,
     name: b.name ?? '',
     description: b.description ?? '',
-    color: b.color || LEGACY_TONES[b.tone] || DEFAULT_COLOR,
+    // shortcut: old saved books may carry a legacy "tone" instead of a color; no tone map ever existed, so they fall back to the default color
+    color: b.color || DEFAULT_COLOR,
     image: b.image ?? null,
     folderId: b.folderId ?? null,
     favorite: Boolean(b.favorite),
@@ -74,7 +76,10 @@ export function updateCookbook(id, data) {
 
 export function deleteCookbook(id) {
   const index = cookbooks.findIndex((b) => b.id === id)
-  if (index !== -1) cookbooks.splice(index, 1)
+  if (index === -1) return
+  cookbooks.splice(index, 1)
+  // its recipes would otherwise stay in storage forever
+  removeRecipesOf(id)
 }
 
 export function toggleFavorite(id) {
