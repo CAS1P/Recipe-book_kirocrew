@@ -5,10 +5,13 @@ import EditCookbookView from '../views/EditCookbookView.vue'
 import MyCookbooksView from '../views/MyCookbooksView.vue'
 import CreateRecipeView from '../views/CreateRecipeView.vue'
 import CookbookView from '../views/CookbookView.vue'
+import RecipeView from '../views/RecipeView.vue'
+
 
 export default createRouter({
   history: createWebHashHistory(),
   routes: [
+    { path: '/recipe/:id', name: 'recipe', component: RecipeView},
     { path: '/', name: 'home', component: HomeView },
     { path: '/create', name: 'create', component: CreateCookbookView },
     { path: '/edit/:id', name: 'edit', component: EditCookbookView },

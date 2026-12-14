@@ -32,8 +32,7 @@ function createRecipe() {
 }
 
 function openRecipe(recipe) {
-  // There is no recipe page yet, so this only logs for now
-  console.log('open recipe', recipe)
+  router.push({ name: 'recipe', params: { id: recipe.id } })
 }
 
 // The star on a recipe: save it on the recipe itself (the store saves automatically)
