@@ -5,8 +5,8 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// The repository name: the site lives at https://yukisleepy.github.io/Recipe-book/
-const base = '/Recipe-book/'
+// The repository name: the site lives at https://cas1p.github.io/Recipe-book_kirocrew/
+const base = '/Recipe-book_kirocrew/'
 
 // https://vite.dev/config/
 export default defineConfig({
