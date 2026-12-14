@@ -19,7 +19,7 @@ function normalizeBook(b) {
     id: b.id,
     name: b.name ?? '',
     description: b.description ?? '',
-    color: b.color || LEGACY_TONES[b.tone] || DEFAULT_COLOR,
+    color: b.color || DEFAULT_COLOR,
     image: b.image ?? null,
     folderId: b.folderId ?? null,
     favorite: Boolean(b.favorite),
